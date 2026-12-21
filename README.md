@@ -1,8 +1,8 @@
 # Fomo Trading: MemeCoin Hunter
 
-A skill for AI agents that looks through the Clans tab of [Fomo web](https://fomo.family/r/GemQueenX) and brings back a short list of small tokens that several members of a big clan are holding and that have not run yet. For every token on the list the agent asks you one thing: buy, watch or skip.
-
 Made by Gemqueenx at [fomotrading.app](https://fomotrading.app/).
+
+A skill for AI agents that looks through the Clans tab of [Fomo web](https://fomo.family/r/GemQueenX) and brings back a short list of small tokens that several members of a big clan are holding and that have not run yet. For every token on the list the agent asks you one thing: buy, watch or skip.
 
 ## What it does
 
@@ -149,7 +149,7 @@ The skill is a filter with fixed rules. It is not financial advice and it does n
 | Name | Fomo Trading: MemeCoin Hunter |
 | Author | Gemqueenx |
 | Site | [fomotrading.app](https://fomotrading.app/), guides for the Fomo app |
-| Version | 1.1.2 ([changelog](CHANGELOG.md)) |
+| Version | 1.1.3 ([changelog](CHANGELOG.md)) |
 | Format | Agent Skill (`SKILL.md`), also packaged as a Claude Code plugin and a Gemini CLI extension |
 | Works with | Claude Code, Claude desktop app, Codex CLI, Grok Build, Cursor, Gemini CLI, Antigravity, GitHub Copilot, OpenCode, Goose, Amp, Devin Desktop, Cline, Roo Code, Kiro, Factory Droid, Junie, OpenHands, OpenClaw, Hermes Agent |
 | Referral code | GEMQUEENX, in every Fomo link |

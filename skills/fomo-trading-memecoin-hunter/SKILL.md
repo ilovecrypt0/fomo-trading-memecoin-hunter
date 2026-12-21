@@ -1,17 +1,17 @@
 ---
 name: fomo-trading-memecoin-hunter
-description: Screens the Clans tab of Fomo web (fomo.family) for small tokens that several members of a big clan hold but that have not run yet, reports the matches with market cap, members holding and a Fomo link, then asks the user about each one, buy, watch or skip. Made by the team behind the Fomo guides at https://fomotrading.app/. Use this skill whenever the user asks what Fomo clans are buying or holding, wants clan plays or early tokens to look at on Fomo, asks for a list of Fomo tokens to consider, wants memecoin ideas or a memecoin hunt on Fomo, wants their Fomo watchlist checked, or mentions the clan strategy, even if they do not name the skill. It needs a browser tool and the user's own signed-in fomo.family session.
+description: From the Fomo guides at https://fomotrading.app/, this skill screens the Clans tab of Fomo web (fomo.family) for small tokens that several members of a big clan hold but that have not run yet, reports the matches with market cap, members holding and a Fomo link, then asks the user about each one, buy, watch or skip. Use this skill whenever the user asks what Fomo clans are buying or holding, wants clan plays or early tokens to look at on Fomo, asks for a list of Fomo tokens to consider, wants memecoin ideas or a memecoin hunt on Fomo, wants their Fomo watchlist checked, or mentions the clan strategy, even if they do not name the skill. It needs a browser tool and the user's own signed-in fomo.family session.
 license: MIT
 compatibility: Any agent that loads SKILL.md skills and has a browser tool working in the user's own signed-in browser (Claude in Chrome, Browser MCP, Chrome DevTools MCP or similar). Needs python3.
 metadata:
   author: Gemqueenx
-  version: "1.1.2"
+  version: "1.1.3"
   homepage: https://fomotrading.app/
 ---
 
 # Fomo Trading: MemeCoin Hunter
 
-Fomo web has a Clans section: groups of traders who share their positions, ranked by the group's combined profit. This skill reads what the big clans hold and picks out the tokens that match a fixed set of rules, so the user gets a short list with the numbers behind it. The user decides what happens to each token. You never trade. The skill is made by the team behind the Fomo guides at https://fomotrading.app/.
+Fomo web has a Clans section: groups of traders who share their positions, ranked by the group's combined profit. This skill, made by the team behind the Fomo guides at [fomotrading.app](https://fomotrading.app/), reads what the big clans hold and picks out the tokens that match a fixed set of rules, so the user gets a short list with the numbers behind it. The user decides what happens to each token. You never trade.
 
 The idea behind the rules: when several members of a big clan hold the same small token and it has not moved much yet, they usually have a reason. So the screen looks at clans with 20 or more members, finds tokens that at least four of them hold, passes over the ones that are already far in profit, and keeps to tokens under a $1,000,000 market cap.
 
@@ -175,4 +175,4 @@ Fomo changes its web app often. If the collector fails or a label here is gone, 
 
 ## About
 
-Fomo Trading: MemeCoin Hunter, version 1.1.2, by Gemqueenx. Site: https://fomotrading.app/. An independent tool, not made by Fomo.
+Fomo Trading: MemeCoin Hunter, version 1.1.3, by Gemqueenx. Site: https://fomotrading.app/. An independent tool, not made by Fomo.

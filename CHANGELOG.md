@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.3 (2026-12-21)
+
+- The site link comes first in the skill description, the plugin manifests and the README.
+
 ## 1.1.2 (2026-12-21)
 
 - The skill text names its makers and their site in the opening lines.
