@@ -52,6 +52,7 @@ The skill is a plain `SKILL.md` folder, the open Agent Skills format, so any age
 | Claude Code | `~/.claude/skills/` |
 | Claude desktop app and claude.ai | No folder: upload the release ZIP under Customize, then Skills |
 | OpenAI Codex CLI | `~/.agents/skills/` |
+| Grok Build (xAI's Grok agent) | `~/.grok/skills/` or `~/.agents/skills/` |
 | Cursor | `~/.cursor/skills/` or `~/.agents/skills/` |
 | Gemini CLI | `~/.gemini/skills/` or `~/.agents/skills/` |
 | Google Antigravity | `~/.gemini/config/skills/` or `~/.agents/skills/` |
@@ -79,7 +80,7 @@ Claude Code:
 git clone https://github.com/ilovecrypt0/fomo-trading-memecoin-hunter.git ~/.claude/skills/fomo-trading-memecoin-hunter
 ```
 
-Most other agents (Codex CLI, Gemini CLI, Copilot, Cursor, OpenCode, Goose, Amp and the rest that read `~/.agents/skills/`):
+Most other agents (Codex CLI, Grok Build, Gemini CLI, Copilot, Cursor, OpenCode, Goose, Amp and the rest that read `~/.agents/skills/`):
 
 ```bash
 git clone https://github.com/ilovecrypt0/fomo-trading-memecoin-hunter.git ~/.agents/skills/fomo-trading-memecoin-hunter
@@ -144,7 +145,7 @@ The skill is a filter with fixed rules. It is not financial advice and it does n
 | Site | [fomotrading.app](https://fomotrading.app/), guides for the Fomo app |
 | Version | 1.0.0 ([changelog](CHANGELOG.md)) |
 | Format | Agent Skill (`SKILL.md`) |
-| Works with | Claude Code, Claude desktop app, Codex CLI, Cursor, Gemini CLI, Antigravity, GitHub Copilot, OpenCode, Goose, Amp, Devin Desktop, Cline, Roo Code, Kiro, Factory Droid, Junie, OpenHands, OpenClaw, Hermes Agent |
+| Works with | Claude Code, Claude desktop app, Codex CLI, Grok Build, Cursor, Gemini CLI, Antigravity, GitHub Copilot, OpenCode, Goose, Amp, Devin Desktop, Cline, Roo Code, Kiro, Factory Droid, Junie, OpenHands, OpenClaw, Hermes Agent |
 | Referral code | GEMQUEENX, in every Fomo link |
 | License | MIT |
 
