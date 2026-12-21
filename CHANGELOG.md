@@ -1,0 +1,12 @@
+# Changelog
+
+## 1.0.0 (2026-12-21)
+
+First release.
+
+- Screens the clan rankings and clan holdings on Fomo web by fixed rules: clan size, members holding, market cap, combined PnL and combined position.
+- Report table with market cap, liquidity, 24h change, members holding and a Fomo link for every token.
+- Buy, watch or skip for each token. The agent opens the token page and leaves the Buy button to the user.
+- Watchlist with a history of readings and notes on what changed.
+- Asks how often to repeat the check and keeps the interval.
+- Settings can be changed by asking the agent or with `scout.py config`.

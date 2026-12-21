@@ -55,6 +55,47 @@ def state():
     return s
 
 
+def hours(value):
+    if value >= 48 and value % 24 == 0:
+        return f"{value / 24:.0f} days"
+    if value == 24:
+        return "day"
+    return f"{value:g} hours" if value != 1 else "hour"
+
+
+def schedule_line(st):
+    sch = st.get("schedule")
+    last = st.get("last_run")
+    if not sch:
+        return "Check schedule: not set. Ask the user how often they want this check run."
+    every = sch.get("every_hours") or 0
+    if not every:
+        return "Check schedule: only when the user asks."
+    if not last:
+        return f"Check schedule: every {hours(every)}. No check recorded yet, so one is due."
+    left = every - (time.time() - last) / 3600
+    if left <= 0:
+        return f"Check schedule: every {hours(every)}. A check is due ({-left:.1f} h late)."
+    return f"Check schedule: every {hours(every)}. Next check in {left:.1f} h."
+
+
+def cmd_schedule(args):
+    st = state()
+    if args.off:
+        st["schedule"] = {"every_hours": 0, "set": int(time.time())}
+        save(STATE, st)
+    elif args.every is not None:
+        m = re.match(r"^(\d+(?:\.\d+)?)\s*([hd]?)$", args.every.strip().lower())
+        if not m:
+            sys.exit("give the interval in hours or days, for example 6, 6h or 1d")
+        every = float(m.group(1)) * (24 if m.group(2) == "d" else 1)
+        if every < 1:
+            sys.exit("the shortest interval is 1 hour")
+        st["schedule"] = {"every_hours": every, "set": int(time.time())}
+        save(STATE, st)
+    print(schedule_line(st))
+
+
 def number(value):
     if value is None or isinstance(value, bool):
         return None
@@ -272,6 +313,10 @@ def cmd_screen(args):
         lines.append(f"Left out, market cap over the limit: {', '.join(i['symbol'] + ' ' + money(i['market_cap']) for i in over[:8])}{more(over)}.")
     if unknown:
         lines.append(f"Left out, market cap could not be read: {', '.join(i['symbol'] for i in unknown[:8])}{more(unknown)}.")
+    st = state()
+    st["last_run"] = int(time.time())
+    save(STATE, st)
+    lines.append(schedule_line(st))
     print("\n".join(lines))
     print("\n<!-- data -->")
     print(json.dumps({"passed": keep}, indent=1))
@@ -315,6 +360,7 @@ def cmd_refresh(args):
         entry = st["watch"][key]
         entry["history"].append({"t": now, "market_cap": number(row.get("market_cap")), "holders": number(row.get("holders")), "pnl_pct": number(row.get("pnl_pct"))})
         entry["history"] = entry["history"][-50:]
+    st["last_run"] = int(time.time())
     save(STATE, st)
     missing = [k for k in st["watch"] if k not in best]
     print(f"updated {len(best)} of {len(st['watch'])} watched tokens from this run")
@@ -390,6 +436,7 @@ def cmd_watchlist(args):
     print("\n".join(lines))
     if st["skip"] and args.all:
         print("\nSkipped: " + ", ".join((v.get("symbol") or k) for k, v in st["skip"].items()))
+    print("\n" + schedule_line(st))
 
 
 def main():
@@ -430,6 +477,10 @@ def main():
     wl = sub.add_parser("watchlist")
     wl.add_argument("--all", action="store_true")
     wl.set_defaults(fn=cmd_watchlist)
+    sc = sub.add_parser("schedule")
+    sc.add_argument("--every", metavar="HOURS")
+    sc.add_argument("--off", action="store_true")
+    sc.set_defaults(fn=cmd_schedule)
     ln = sub.add_parser("link")
     ln.add_argument("url", nargs="?")
     ln.set_defaults(fn=cmd_link)

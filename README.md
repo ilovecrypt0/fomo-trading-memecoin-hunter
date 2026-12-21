@@ -12,6 +12,7 @@ Clans on Fomo are groups of traders who share their positions. When four or five
 2. It reads the holdings of the big clans and keeps the rows that pass the rules below.
 3. It shows you a table: token, chain, market cap, liquidity, 24h change, members holding, clan, combined position, combined PnL and a Fomo link.
 4. It asks what you want to do with each token.
+5. It asks how often you want the check repeated: every few hours, once a day or only when you ask.
 
 | You say | The agent does |
 |---|---|
@@ -38,19 +39,55 @@ Ask the agent to change any of them ("only clans from the past week", "at least 
 
 ## What you need
 
-- An AI agent that can load skills, such as Claude Code or any agent that reads a `SKILL.md` file.
+- An AI agent that loads skills in the `SKILL.md` format. The list is below.
 - A browser tool that works in your own Chrome, where you are signed in at fomo.family. Claude in Chrome, Browser MCP and Chrome DevTools MCP all do.
 - Python 3. The script uses the standard library only.
 
+## Agents it works with
+
+The skill is a plain `SKILL.md` folder, the open Agent Skills format, so any agent that reads that format can load it. Put the folder where your agent looks for personal skills:
+
+| Agent | Folder for the skill |
+|---|---|
+| Claude Code | `~/.claude/skills/` |
+| Claude desktop app and claude.ai | No folder: upload the release ZIP under Customize, then Skills |
+| OpenAI Codex CLI | `~/.agents/skills/` |
+| Cursor | `~/.cursor/skills/` or `~/.agents/skills/` |
+| Gemini CLI | `~/.gemini/skills/` or `~/.agents/skills/` |
+| Google Antigravity | `~/.gemini/config/skills/` or `~/.agents/skills/` |
+| GitHub Copilot (CLI and VS Code agent mode) | `~/.copilot/skills/` or `~/.agents/skills/` |
+| OpenCode | `~/.config/opencode/skills/` or `~/.agents/skills/` |
+| Goose | `~/.agents/skills/` |
+| Amp | `~/.config/agents/skills/` or `~/.agents/skills/` |
+| Windsurf (now Devin Desktop) | `~/.config/devin/skills/` or `~/.agents/skills/` |
+| Cline | `~/.cline/skills/` |
+| Roo Code | `~/.roo/skills/` or `~/.agents/skills/` |
+| Kiro | `~/.kiro/skills/` |
+| Factory Droid | `~/.factory/skills/` or `~/.agents/skills/` |
+| Junie (JetBrains) | `~/.junie/skills/` |
+| OpenHands | `~/.agents/skills/` |
+| OpenClaw | `~/.agents/skills/` |
+| Hermes Agent | `~/.hermes/skills/` |
+
+The folders come from each agent's own documentation as of December 2026. We tested the skill with Claude Code and Browser MCP. In the other agents it loads the same way, and what it can do there depends on the browser tool you connect: the agent has to reach the Chrome where you are signed in to Fomo. An agent that only has a sandboxed or cloud browser cannot see your Fomo session.
+
 ## Install
 
-For Claude Code:
+Claude Code:
 
 ```bash
 git clone https://github.com/ilovecrypt0/fomo-trading-memecoin-hunter.git ~/.claude/skills/fomo-trading-memecoin-hunter
 ```
 
-For another agent, clone the repository into the folder where it keeps its skills, or point it at `SKILL.md`.
+Most other agents (Codex CLI, Gemini CLI, Copilot, Cursor, OpenCode, Goose, Amp and the rest that read `~/.agents/skills/`):
+
+```bash
+git clone https://github.com/ilovecrypt0/fomo-trading-memecoin-hunter.git ~/.agents/skills/fomo-trading-memecoin-hunter
+```
+
+For Cline, Kiro, Junie and Hermes Agent, clone into the folder from the table. For the Claude desktop app, download the ZIP from [Releases](https://github.com/ilovecrypt0/fomo-trading-memecoin-hunter/releases) and upload it.
+
+To update later, run `git pull` inside the folder.
 
 ## Use
 
@@ -59,6 +96,8 @@ Sign in to Fomo in your browser, then ask in your own words:
 - "What are the big Fomo clans holding that is still small?"
 - "Find me memecoins on Fomo with the clan screen, past week only."
 - "How are my watched tokens doing?"
+
+After the first list the agent asks how often it should check again. Tell it "every 6 hours", "once a day" or "only when I ask". If your agent can run tasks on a timer it sets the check up and tells you how to stop it. If it cannot, it tells you so and checks whether one is due each time you open a session. A timed check reports new matches and what changed on your watchlist. It does not buy anything.
 
 A run takes about a minute and makes a few dozen read requests, the same ones the Fomo page makes for itself.
 
@@ -76,7 +115,7 @@ Under the table the agent lists what it left out and why, for example tokens ove
 | File | What it is |
 |---|---|
 | `SKILL.md` | The instructions the agent follows |
-| `scripts/scout.py` | Settings, filtering, the report table, the watchlist and the link helper |
+| `scripts/scout.py` | Settings, filtering, the report table, the watchlist, the check interval and the link helper |
 | `scripts/collect.js` | Reads the clan rankings and holdings inside the Fomo tab |
 
 Your settings, watchlist and skipped tokens stay on your computer, in `~/.fomo-memecoin-hunter/`. Nothing is sent anywhere except the read requests to Fomo from your own browser session.
@@ -98,8 +137,15 @@ The skill is a filter with fixed rules. It is not financial advice and it does n
 
 ## About
 
-Made by Gemqueenx at [fomotrading.app](https://fomotrading.app/), a site with guides for the Fomo app. Version 1.0.0.
+| | |
+|---|---|
+| Name | Fomo Trading: MemeCoin Hunter |
+| Author | Gemqueenx |
+| Site | [fomotrading.app](https://fomotrading.app/), guides for the Fomo app |
+| Version | 1.0.0 ([changelog](CHANGELOG.md)) |
+| Format | Agent Skill (`SKILL.md`) |
+| Works with | Claude Code, Claude desktop app, Codex CLI, Cursor, Gemini CLI, Antigravity, GitHub Copilot, OpenCode, Goose, Amp, Devin Desktop, Cline, Roo Code, Kiro, Factory Droid, Junie, OpenHands, OpenClaw, Hermes Agent |
+| Referral code | GEMQUEENX, in every Fomo link |
+| License | MIT |
 
 This is an independent tool, not an official Fomo product.
-
-License: MIT.
