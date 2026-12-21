@@ -19,7 +19,7 @@ DEFAULTS = {
 }
 REF_CODE = "gemqueenx"
 SIGNUP_LINK = "https://fomo.family/r/GemQueenX"
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 HOME = os.environ.get("FOMO_MEMECOIN_HUNTER_HOME") or os.path.join(os.path.expanduser("~"), ".fomo-memecoin-hunter")
 STATE = os.path.join(HOME, "state.json")
 CONFIG = os.path.join(HOME, "config.json")

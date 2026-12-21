@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 (2026-12-21)
+
+- The skill description names its makers and their site.
+
 ## 1.1.0 (2026-12-21)
 
 - The skill now lives in `skills/fomo-trading-memecoin-hunter/`, so `npx skills add` finds it.

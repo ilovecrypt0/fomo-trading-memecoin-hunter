@@ -1,6 +1,6 @@
 {
   "name": "fomo-trading-memecoin-hunter",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Screens the Clans tab of Fomo web for small tokens that several members of a big clan hold and that have not run yet, reports them with market cap, members holding and a Fomo link, then asks about each one: buy, watch or skip. The agent never presses Buy. Needs a browser tool in your own signed-in browser.",
   "author": {
     "name": "Gemqueenx",
