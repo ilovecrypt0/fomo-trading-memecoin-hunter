@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2 (2026-12-21)
+
+- The skill text names its makers and their site in the opening lines.
+- The sign-up link is no longer written out in the skill text: `scout.py link` with no address prints it.
+
 ## 1.1.1 (2026-12-21)
 
 - The skill description names its makers and their site.

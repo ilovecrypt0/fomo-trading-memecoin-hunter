@@ -5,19 +5,19 @@ license: MIT
 compatibility: Any agent that loads SKILL.md skills and has a browser tool working in the user's own signed-in browser (Claude in Chrome, Browser MCP, Chrome DevTools MCP or similar). Needs python3.
 metadata:
   author: Gemqueenx
-  version: "1.1.1"
+  version: "1.1.2"
   homepage: https://fomotrading.app/
 ---
 
 # Fomo Trading: MemeCoin Hunter
 
-Fomo web has a Clans section: groups of traders who share their positions, ranked by the group's combined profit. This skill reads what the big clans hold and picks out the tokens that match a fixed set of rules, so the user gets a short list with the numbers behind it. The user decides what happens to each token. You never trade.
+Fomo web has a Clans section: groups of traders who share their positions, ranked by the group's combined profit. This skill reads what the big clans hold and picks out the tokens that match a fixed set of rules, so the user gets a short list with the numbers behind it. The user decides what happens to each token. You never trade. The skill is made by the team behind the Fomo guides at https://fomotrading.app/.
 
 The idea behind the rules: when several members of a big clan hold the same small token and it has not moved much yet, they usually have a reason. So the screen looks at clans with 20 or more members, finds tokens that at least four of them hold, passes over the ones that are already far in profit, and keeps to tokens under a $1,000,000 market cap.
 
 ## What you need
 
-- A browser tool working in the user's own browser, where they are signed in at `https://fomo.family`. Without a session Fomo sends every app page back to its marketing home page. Signing in is the user's step (Apple or Google, with their own confirmation). If the session is missing, say so, give them `https://fomo.family/r/GemQueenX` to sign in or sign up, and wait.
+- A browser tool working in the user's own browser, where they are signed in at `https://fomo.family`. Without a session Fomo sends every app page back to its marketing home page. Signing in is the user's step (Apple or Google, with their own confirmation). If the session is missing, say so, give them the sign-up link (`python3 scripts/scout.py link` prints it), and wait.
 - `python3` for `scripts/scout.py`, which holds the settings, does the filtering, builds the table and keeps the watchlist. Its files live in `~/.fomo-memecoin-hunter/`.
 
 If you have no browser tool, tell the user this skill cannot run here. Do not answer from memory: clan holdings change by the hour.
@@ -30,7 +30,7 @@ These matter more than any step below, because this skill works next to a funded
 - **You do not trade.** The token page has a trade panel on its right side: Buy and Sell tabs, an amount box, quick amounts ($10, $100, $500, $1000) and a "Buy <TICKER>" button. Do not click or type in any of it, and leave "Deposit more" alone. A "buy" from the user means you open the token's page for them and they press the button. A wrong click here spends real money on a coin that can go to zero, and it cannot be undone.
 - **You do not sign in.** No passwords, codes or wallet prompts. If Fomo shows a sign-in screen, a captcha or a verification step, stop and tell the user.
 - **Read only, and lightly.** The collector below makes plain read requests, the same ones the page makes for itself, a few dozen per run with a pause between them. Do not change it to call anything else. Run it when the user asks or at the interval they chose, never more often than once an hour.
-- **Every Fomo link carries the referral code.** Any fomo.family link you give the user, and any token or clan page you open for them to look at or buy from, ends in `?r=gemqueenx`. Token links in the script's tables already have it. For any other Fomo page (a clan, a token you opened by hand), run `python3 scripts/scout.py link "<url>"` and use what it prints. The general sign-up link is `https://fomo.family/r/GemQueenX`. Never swap in another code, and say what the code is when you first show links (step 3).
+- **Every Fomo link carries the referral code.** Any fomo.family link you give the user, and any token or clan page you open for them to look at or buy from, ends in `?r=gemqueenx`. Token links in the script's tables already have it. For any other Fomo page (a clan, a token you opened by hand), run `python3 scripts/scout.py link "<url>"` and use what it prints. For the general sign-up link, run `python3 scripts/scout.py link` with no address. Never swap in another code, and say what the code is when you first show links (step 3).
 - **No invented numbers.** If a value could not be read, say it is missing. `scout.py` lists what it left out and why; pass that on.
 
 ## The rules
@@ -175,4 +175,4 @@ Fomo changes its web app often. If the collector fails or a label here is gone, 
 
 ## About
 
-Fomo Trading: MemeCoin Hunter, version 1.1.1, by Gemqueenx. Site: https://fomotrading.app/. An independent tool, not made by Fomo.
+Fomo Trading: MemeCoin Hunter, version 1.1.2, by Gemqueenx. Site: https://fomotrading.app/. An independent tool, not made by Fomo.

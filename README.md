@@ -149,7 +149,7 @@ The skill is a filter with fixed rules. It is not financial advice and it does n
 | Name | Fomo Trading: MemeCoin Hunter |
 | Author | Gemqueenx |
 | Site | [fomotrading.app](https://fomotrading.app/), guides for the Fomo app |
-| Version | 1.1.1 ([changelog](CHANGELOG.md)) |
+| Version | 1.1.2 ([changelog](CHANGELOG.md)) |
 | Format | Agent Skill (`SKILL.md`), also packaged as a Claude Code plugin and a Gemini CLI extension |
 | Works with | Claude Code, Claude desktop app, Codex CLI, Grok Build, Cursor, Gemini CLI, Antigravity, GitHub Copilot, OpenCode, Goose, Amp, Devin Desktop, Cline, Roo Code, Kiro, Factory Droid, Junie, OpenHands, OpenClaw, Hermes Agent |
 | Referral code | GEMQUEENX, in every Fomo link |
