@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 (2026-12-21)
+
+- The skill now lives in `skills/fomo-trading-memecoin-hunter/`, so `npx skills add` finds it.
+- Installs as a Claude Code plugin and as a Gemini CLI extension.
+- README: list of agents and their skill folders.
+
 ## 1.0.0 (2026-12-21)
 
 First release.

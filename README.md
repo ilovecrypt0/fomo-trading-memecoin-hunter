@@ -74,21 +74,26 @@ The folders come from each agent's own documentation as of December 2026. We tes
 
 ## Install
 
-Claude Code:
+With the skills CLI, which puts the skill in the right folder for the agent you pick:
 
 ```bash
-git clone https://github.com/ilovecrypt0/fomo-trading-memecoin-hunter.git ~/.claude/skills/fomo-trading-memecoin-hunter
+npx skills add ilovecrypt0/fomo-trading-memecoin-hunter
 ```
 
-Most other agents (Codex CLI, Grok Build, Gemini CLI, Copilot, Cursor, OpenCode, Goose, Amp and the rest that read `~/.agents/skills/`):
+As a Claude Code plugin:
+
+```
+/plugin marketplace add ilovecrypt0/fomo-trading-memecoin-hunter
+/plugin install fomo-trading-memecoin-hunter@fomo-trading
+```
+
+As a Gemini CLI extension:
 
 ```bash
-git clone https://github.com/ilovecrypt0/fomo-trading-memecoin-hunter.git ~/.agents/skills/fomo-trading-memecoin-hunter
+gemini extensions install https://github.com/ilovecrypt0/fomo-trading-memecoin-hunter
 ```
 
-For Cline, Kiro, Junie and Hermes Agent, clone into the folder from the table. For the Claude desktop app, download the ZIP from [Releases](https://github.com/ilovecrypt0/fomo-trading-memecoin-hunter/releases) and upload it.
-
-To update later, run `git pull` inside the folder.
+By hand: download the ZIP from [Releases](https://github.com/ilovecrypt0/fomo-trading-memecoin-hunter/releases), unpack it and move the `fomo-trading-memecoin-hunter` folder into your agent's folder from the table above. For the Claude desktop app, upload the same ZIP.
 
 ## Use
 
@@ -115,9 +120,10 @@ Under the table the agent lists what it left out and why, for example tokens ove
 
 | File | What it is |
 |---|---|
-| `SKILL.md` | The instructions the agent follows |
-| `scripts/scout.py` | Settings, filtering, the report table, the watchlist, the check interval and the link helper |
-| `scripts/collect.js` | Reads the clan rankings and holdings inside the Fomo tab |
+| `skills/fomo-trading-memecoin-hunter/SKILL.md` | The instructions the agent follows |
+| `skills/fomo-trading-memecoin-hunter/scripts/scout.py` | Settings, filtering, the report table, the watchlist, the check interval and the link helper |
+| `skills/fomo-trading-memecoin-hunter/scripts/collect.js` | Reads the clan rankings and holdings inside the Fomo tab |
+| `.claude-plugin/`, `.cursor-plugin/`, `gemini-extension.json` | Manifests that let Claude Code, Cursor and Gemini CLI install the skill as a plugin or extension |
 
 Your settings, watchlist and skipped tokens stay on your computer, in `~/.fomo-memecoin-hunter/`. Nothing is sent anywhere except the read requests to Fomo from your own browser session.
 
@@ -143,8 +149,8 @@ The skill is a filter with fixed rules. It is not financial advice and it does n
 | Name | Fomo Trading: MemeCoin Hunter |
 | Author | Gemqueenx |
 | Site | [fomotrading.app](https://fomotrading.app/), guides for the Fomo app |
-| Version | 1.0.0 ([changelog](CHANGELOG.md)) |
-| Format | Agent Skill (`SKILL.md`) |
+| Version | 1.1.0 ([changelog](CHANGELOG.md)) |
+| Format | Agent Skill (`SKILL.md`), also packaged as a Claude Code plugin and a Gemini CLI extension |
 | Works with | Claude Code, Claude desktop app, Codex CLI, Grok Build, Cursor, Gemini CLI, Antigravity, GitHub Copilot, OpenCode, Goose, Amp, Devin Desktop, Cline, Roo Code, Kiro, Factory Droid, Junie, OpenHands, OpenClaw, Hermes Agent |
 | Referral code | GEMQUEENX, in every Fomo link |
 | License | MIT |

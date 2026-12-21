@@ -5,7 +5,7 @@ license: MIT
 compatibility: Any agent that loads SKILL.md skills and has a browser tool working in the user's own signed-in browser (Claude in Chrome, Browser MCP, Chrome DevTools MCP or similar). Needs python3.
 metadata:
   author: Gemqueenx
-  version: "1.0.0"
+  version: "1.1.0"
   homepage: https://fomotrading.app/
 ---
 
@@ -175,4 +175,4 @@ Fomo changes its web app often. If the collector fails or a label here is gone, 
 
 ## About
 
-Fomo Trading: MemeCoin Hunter, version 1.0.0, by Gemqueenx. Site: https://fomotrading.app/. An independent tool, not made by Fomo.
+Fomo Trading: MemeCoin Hunter, version 1.1.0, by Gemqueenx. Site: https://fomotrading.app/. An independent tool, not made by Fomo.
